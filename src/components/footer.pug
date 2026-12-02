@@ -1,0 +1,35 @@
+footer#contact.site-footer
+  .container
+    .site-footer__top
+      .footer-links
+        each column in footerColumns
+          nav.footer-links__col(aria-labelledby=column.id)
+            h2.footer-heading(id=column.id) #{column.title}
+            ul
+              each link in column.links
+                li
+                  a(href=link.href) #{link.label}
+
+      form.newsletter(action='#newsletter-success', method='get', aria-labelledby='newsletter-title')
+        h2#newsletter-title.footer-heading Newsletter
+
+        #newsletter-success.newsletter__success(role='status')
+          +icon('check-circle')
+          p You're in! Check your inbox to confirm.
+
+        .newsletter__fields
+          p.newsletter__text Fresh case studies and design notes, once a month.
+          .newsletter__row
+            label.visually-hidden(for='email') Your email address
+            input#email.newsletter__input(type='email', name='email', placeholder='Your email address', autocomplete='email', required, aria-describedby='email-error')
+            +btn('Subscribe', null, ['primary', 'form'])(type='submit')
+            p#email-error.newsletter__error Please enter a valid email address.
+          .newsletter__consent
+            input#consent(type='checkbox', name='consent', required)
+            label(for='consent') I agree to the privacy policy
+
+        p.newsletter__note One email a month. No spam, unsubscribe anytime.
+
+    .site-footer__bottom
+      p.copyright © #{site.year} #{site.name}. All rights reserved.
+      +social-list(socials)

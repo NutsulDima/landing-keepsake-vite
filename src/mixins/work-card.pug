@@ -1,0 +1,22 @@
+//- One portfolio card. The markup is written once and reused for every work.
+//- Cards after the first screen (index > 2) are loaded lazily, the first one gets high priority.
+mixin work-card(work, index = 0)
+  unless work.categories.length
+    - throw new Error(`Work "${work.title}" has no categories`)
+  -
+    const primary = categories.find((category) => category.slug === work.categories[0])
+    const accessibleName = work.ariaTitle || work.title
+    const image = Object.assign({}, workImage, {
+      name: work.image,
+      alt: work.alt,
+      lazy: index > 2,
+      priority: index === 0,
+    })
+  li.card(data-category=work.categories.join(' '))
+    a.card__link(href='#works', aria-label=`${accessibleName}, ${primary.label}`)
+      +picture(image)
+      span.card__overlay(aria-hidden='true')
+        +icon('card-plus')(class='card__plus')
+        span.card__title #{work.title}
+        span.card__line
+        span.card__category #{primary.label}

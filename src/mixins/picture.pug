@@ -1,0 +1,12 @@
+//- Responsive image: AVIF and WebP sources with a JPEG fallback.
+//- image: { name, alt, widths, width, height, sizes, lazy, priority, className }
+//- Files are created by `npm run images` as <name>-<width>.<avif|webp|jpg>
+mixin picture(image)
+  -
+    const dir = '/src/assets/images'
+    const srcset = (ext) => image.widths.map((w) => `${dir}/${image.name}-${w}.${ext} ${w}w`).join(', ')
+    const fallback = `${dir}/${image.name}-${Math.max.apply(null, image.widths)}.jpg`
+  picture
+    each format in ['avif', 'webp']
+      source(type=`image/${format}`, srcset=srcset(format), sizes=image.sizes)
+    img(class=image.className, src=fallback, srcset=srcset('jpg'), sizes=image.sizes, alt=image.alt, width=image.width, height=image.height, loading=image.lazy ? 'lazy' : undefined, fetchpriority=image.priority ? 'high' : undefined, decoding='async')&attributes(attributes)

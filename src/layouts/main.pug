@@ -1,0 +1,27 @@
+//- Base layout. Data and mixins are loaded first, so every block can use them.
+include ../data/index
+include ../mixins/index
+
+doctype html
+html(lang='en')
+  head
+    include ../includes/meta
+    block meta
+      meta(name='description', content=site.description)
+    title
+      block title
+        | #{site.name}
+    block styles
+      include ../includes/fonts
+      link(rel='stylesheet', href='/src/styles/main.scss')
+  body
+    include ../includes/sprite.svg
+    a.skip-link(href='#main') Skip to content
+    include ../components/header
+    main#main
+      block content
+    include ../components/footer
+    a.to-top(href='#top', aria-label='Back to top')
+      +icon('arrow-up')
+    block scripts
+      script(type='module', src='/src/scripts/main.js')

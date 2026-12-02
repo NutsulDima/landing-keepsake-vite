@@ -1,0 +1,21 @@
+//- Button (or link-button when `href` is given).
+//-   label    - visible text
+//-   href     - link target; without it a <button> is rendered
+//-   variants - 'primary' | 'secondary', optionally with 'lg' | 'form' (string or array)
+//- Extra attributes go through &attributes, an icon can be passed as the mixin block:
+//-   +btn('Contact us', '#contact', ['primary', 'lg'])(rel='noopener')
+//-     +icon('mail')
+mixin btn(label, href, variants)
+  -
+    const modifiers = [].concat(variants || 'primary')
+    const classes = modifiers.map((modifier) => `btn--${modifier}`)
+  if href
+    a.btn(href=href, class=classes)&attributes(attributes)
+      if block
+        block
+      | #{label}
+  else
+    button.btn(type='button', class=classes)&attributes(attributes)
+      if block
+        block
+      | #{label}

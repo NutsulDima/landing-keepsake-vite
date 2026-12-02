@@ -1,0 +1,28 @@
+//- Journal posts. Thumbnails are 300x300 sources shown at 96px (mobile) / 150px (tablet+).
+-
+  const thumb = {
+    widths: [150, 300],
+    width: 150,
+    height: 150,
+    sizes: '(min-width: 768px) 150px, 96px',
+    lazy: true,
+    className: 'post__thumb',
+  }
+
+  const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+
+  const postText =
+    'Maecenas faucibus mollis interdum. Cum sociis natoque penatibus et magnis dis parturient montes.'
+
+  const posts = [
+    { date: '2026-10-13', category: 'Identity', title: 'Sollicitudin tortor inceptos', text: postText, image: 'journal-1' },
+    { date: '2026-10-23', category: 'Branding', title: 'Amet inceptos fringilla fusce', text: postText, image: 'journal-2' },
+    { date: '2026-09-19', category: 'Identity', title: 'Cursus malesuada justo', text: postText, image: 'journal-3' },
+    { date: '2026-09-27', category: 'Branding', title: 'Ornare cursus bibendum purus', text: postText, image: 'journal-4' },
+  ]

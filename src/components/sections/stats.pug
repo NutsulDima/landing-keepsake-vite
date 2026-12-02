@@ -1,0 +1,7 @@
+section.section.stats(aria-label='Keepsake in numbers')
+  .container
+    ul.stats__list
+      each stat in stats
+        li.stat
+          span.stat__value #{stat.value}
+          span.stat__label #{stat.label}

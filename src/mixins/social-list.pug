@@ -1,0 +1,6 @@
+//- List of social network links (used in the mobile menu and in the footer)
+mixin social-list(list)
+  ul.socials
+    each item in list
+      li
+        a.social(class=`social--${item.id}`, href='#top', aria-label=item.label) #{item.text}
