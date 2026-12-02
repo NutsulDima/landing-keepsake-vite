@@ -1,0 +1,42 @@
+{
+  "name": "landing-keepsake-vite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keepsake landing page built with Vite, Pug and SCSS",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "lint": "npm run lint:styles && npm run lint:format",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "lint:format": "prettier --check .",
+    "images": "node scripts/images.mjs",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.scss": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{pug,js,mjs,json,md,yml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@prettier/plugin-pug": "^3.2.1",
+    "@vituum/vite-plugin-pug": "^1.1.0",
+    "autoprefixer": "^10.4.21",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.6.2",
+    "sass": "^1.93.0",
+    "sharp": "^0.34.3",
+    "stylelint": "^16.23.0",
+    "stylelint-config-standard-scss": "^15.0.1",
+    "vite": "^7.1.7",
+    "vituum": "^1.1.0"
+  }
+}
