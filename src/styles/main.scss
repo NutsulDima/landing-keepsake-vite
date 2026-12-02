@@ -1,0 +1,5 @@
+// Single entry point of the styles (linked in layouts/main.pug).
+// Order matters: base -> layout -> components, as in the original lab-07 cascade.
+@use 'base';
+@use 'layout';
+@use 'components';

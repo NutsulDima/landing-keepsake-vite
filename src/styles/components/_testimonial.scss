@@ -1,0 +1,67 @@
+@use '../abstracts' as *;
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 28px 24px;
+  background: var(--color-bg-light);
+
+  @include mq(md) {
+    padding: 32px 40px;
+  }
+
+  @include mq(lg) {
+    padding: 40px 48px;
+  }
+
+  &__mark {
+    font-family: var(--font-serif);
+    font-size: rem(72);
+    line-height: 44px;
+    color: var(--color-accent);
+  }
+
+  &__text {
+    font-size: var(--fs-quote);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+  }
+
+  &__author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__fullname {
+    font-family: var(--font-heading);
+    font-size: rem(14);
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__role {
+    font-size: rem(13);
+    line-height: 1.3;
+    color: var(--color-muted);
+  }
+}

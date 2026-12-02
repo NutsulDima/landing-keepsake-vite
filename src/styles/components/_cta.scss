@@ -1,0 +1,19 @@
+.cta {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-cta);
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+}

@@ -1,0 +1,95 @@
+@use 'functions' as *;
+
+// Colors (printed as --color-* custom properties in :root)
+$colors: (
+  'accent': #f95858,
+  'accent-hover': #e44646,
+  'teal': #2cd5c4,
+  'text-dark': #3a3a3c,
+  'text': #666a6e,
+  'muted': #9aa0a6,
+  'bg-light': #f0f3f4,
+  'border': #e1e5e8,
+  'footer': #2a2a2d,
+  'overlay': rgb(30 32 36 / 82%),
+  'white': #fff,
+  'btn-border': #d5dadd,
+  'line': #e6eaec,
+  'menu-line': #eef1f2,
+  'logo': #b9bec3,
+  'dot': #cfd5d9,
+  'meta': #b8bdc2,
+  'footer-link': #a9adb3,
+  'footer-text': #8e9297,
+  'footer-faint': #777b80,
+  'footer-field': #38383c,
+  'footer-field-border': #47474c,
+  'footer-line': #3b3b40,
+  'footer-check': #55555a,
+  'success-bg': rgb(44 213 196 / 12%),
+  'social-rss': #f7a64a,
+  'social-fb': #4d6db3,
+  'social-tw': #20b5e9,
+  'social-dr': #ee7cb0,
+  'social-pin': #e84849,
+);
+
+// Fonts (printed as --font-*)
+$fonts: (
+  'heading': '"Oswald", sans-serif',
+  'body': '"Open Sans", sans-serif',
+  'script': '"Dancing Script", cursive',
+  'serif': '"Lora", serif',
+);
+
+// Transition durations (printed as --duration-*, set to ~0 for reduced motion)
+$durations: (
+  'fast': 0.2s,
+  'base': 0.25s,
+);
+
+// Layout and type scale: base values are for mobile, md/lg override them
+$layout: (
+  'base': (
+    'container-max': 1100px,
+    'gutter': 20px,
+    'section-gap': 56px,
+    'header-h': 64px,
+    'grid-gap': 12px,
+    'fs-h1': rem(26),
+    'fs-cta': rem(22),
+    'fs-btn': rem(12),
+    'fs-stat': rem(38),
+    'fs-quote': rem(16),
+    'fs-logo': rem(22),
+    'logo-mark': 34px,
+  ),
+  'md': (
+    'gutter': 40px,
+    'section-gap': 72px,
+    'header-h': 84px,
+    'fs-h1': rem(32),
+    'fs-cta': rem(24),
+    'fs-btn': rem(13),
+    'fs-stat': rem(40),
+    'fs-quote': rem(19),
+    'fs-logo': rem(26),
+    'logo-mark': 40px,
+  ),
+  'lg': (
+    'gutter': 90px,
+    'section-gap': 90px,
+    'header-h': 100px,
+    'grid-gap': 14px,
+    'fs-h1': rem(40),
+    'fs-cta': rem(28),
+    'fs-stat': rem(48),
+    'fs-quote': rem(22),
+  ),
+);
+
+// Portfolio filter slugs: keep in sync with src/data/categories.pug
+$filter-categories: ('all', 'branding', 'identity', 'print', 'web', 'motion');
+
+// Social network modifiers (.social--rss ...): keep in sync with src/data/socials.pug
+$social-networks: ('rss', 'fb', 'tw', 'dr', 'pin');

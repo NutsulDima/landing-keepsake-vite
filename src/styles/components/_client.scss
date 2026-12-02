@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+.client {
+  @include flex-center;
+
+  flex: 0 0 50%;
+  height: 72px;
+  font-size: rem(22);
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--color-logo);
+
+  @include mq(md) {
+    flex-basis: 33.3333%;
+  }
+
+  @include mq(lg) {
+    flex-basis: 16.6666%;
+  }
+
+  &--nordly {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  &--halcyon {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  &--arco {
+    font-family: var(--font-heading);
+    font-weight: 300;
+  }
+
+  &--pinewood {
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+
+  &--vela {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  &--ostra {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
+}

@@ -1,0 +1,49 @@
+@use '../abstracts' as *;
+
+.site-footer {
+  padding-block: 48px 84px;
+  background: var(--color-footer);
+
+  // Dark background: buttons inside the footer use a teal focus ring (see .btn)
+  --btn-focus-color: var(--color-teal);
+
+  @include mq(md) {
+    padding-top: 64px;
+  }
+
+  @include mq(lg) {
+    padding-bottom: 32px;
+  }
+
+  // Dark background: the focus ring of links and fields is teal
+  :focus-visible {
+    outline-color: var(--color-teal);
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-footer-line);
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 24px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+    padding-top: 24px;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}

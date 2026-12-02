@@ -1,0 +1,59 @@
+@use '../abstracts' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  font-family: var(--font-heading);
+  font-size: var(--fs-btn);
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+
+  &--primary {
+    background: var(--color-accent);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+
+  &--secondary {
+    background: var(--color-white);
+    border-color: var(--color-btn-border);
+    color: var(--color-text-dark);
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--btn-focus-color, var(--color-text-dark)));
+  }
+
+  &--lg {
+    height: 48px;
+    width: 100%;
+    font-size: rem(13);
+  }
+
+  &--form {
+    height: 44px;
+  }
+
+  &__heart {
+    color: var(--color-accent);
+  }
+}

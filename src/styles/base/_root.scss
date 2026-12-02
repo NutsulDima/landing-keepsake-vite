@@ -1,0 +1,30 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+:root {
+  @include tokens($colors, 'color-');
+  @include tokens($fonts, 'font-');
+  @include tokens($durations, 'duration-');
+  @include tokens(map.get($layout, 'base'));
+}
+
+@include mq(md) {
+  :root {
+    @include tokens(map.get($layout, 'md'));
+  }
+}
+
+@include mq(lg) {
+  :root {
+    @include tokens(map.get($layout, 'lg'));
+  }
+}
+
+// Reduced motion: transitions become (almost) instant, no !important needed
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    @each $name in map.keys($durations) {
+      --duration-#{$name}: 0.01ms;
+    }
+  }
+}

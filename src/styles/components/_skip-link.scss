@@ -1,0 +1,16 @@
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 8px 14px;
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}

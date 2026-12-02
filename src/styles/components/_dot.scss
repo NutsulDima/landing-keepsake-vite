@@ -1,0 +1,10 @@
+.dot {
+  width: 8px;
+  height: 4px;
+  background: var(--color-dot);
+
+  &--active {
+    width: 24px;
+    background: var(--color-accent);
+  }
+}

@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+// Checkbox hack: the hidden checkbox drives the burger icon and the mobile menu
+.nav-toggle {
+  &:checked + .burger {
+    .burger__open {
+      display: none;
+    }
+
+    .burger__close {
+      display: block;
+    }
+  }
+
+  &:focus-visible + .burger {
+    @include focus-ring;
+  }
+}

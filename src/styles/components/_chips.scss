@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-right: calc(var(--gutter) * -1);
+  padding-right: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include mq(md) {
+    flex-wrap: wrap;
+    margin-right: 0;
+    padding-right: 0;
+    overflow: visible;
+  }
+}

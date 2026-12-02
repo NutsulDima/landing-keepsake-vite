@@ -1,0 +1,10 @@
+.journal {
+  padding-bottom: var(--section-gap);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    margin-top: 14px;
+  }
+}

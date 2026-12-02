@@ -1,0 +1,25 @@
+@use '../abstracts' as *;
+
+.social {
+  @include flex-center;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: rem(12);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-white);
+  transition: opacity var(--duration-fast);
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  // .social--rss, .social--fb ... take their color from --color-social-*
+  @each $network in $social-networks {
+    &--#{$network} {
+      background: var(--color-social-#{$network});
+    }
+  }
+}

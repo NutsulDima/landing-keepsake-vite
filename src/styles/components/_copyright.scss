@@ -1,0 +1,7 @@
+@use '../abstracts' as *;
+
+.copyright {
+  font-size: rem(13);
+  line-height: 1.3;
+  color: var(--color-footer-faint);
+}

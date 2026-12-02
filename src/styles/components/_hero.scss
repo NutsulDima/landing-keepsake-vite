@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+.hero {
+  padding-block: 40px;
+  background: var(--color-bg-light);
+
+  @include mq(md) {
+    padding-block: 48px;
+  }
+
+  @include mq(lg) {
+    padding-block: 64px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h1);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 10px;
+
+    .btn {
+      width: 100%;
+    }
+
+    @include mq(md) {
+      flex-direction: row;
+
+      .btn {
+        width: auto;
+      }
+    }
+  }
+}

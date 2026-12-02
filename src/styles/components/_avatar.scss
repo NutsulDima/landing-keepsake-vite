@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+.avatar {
+  @include flex-center;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  font-family: var(--font-heading);
+  font-size: rem(17);
+  color: var(--color-white);
+}

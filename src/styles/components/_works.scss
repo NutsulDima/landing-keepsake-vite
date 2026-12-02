@@ -1,0 +1,89 @@
+@use '../abstracts' as *;
+
+.works {
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+
+    @include mq(md) {
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    // The grid shows 5 cards on mobile, 8 on tablet and 9 on desktop
+    .card:nth-child(n + 6) {
+      display: none;
+
+      @include mq(md) {
+        display: block;
+      }
+    }
+
+    .card:nth-child(n + 9) {
+      @include mq(md) {
+        display: none;
+      }
+
+      @include mq(lg) {
+        display: block;
+      }
+    }
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    padding-top: 28px;
+
+    .btn {
+      width: 100%;
+
+      @include mq(md) {
+        width: auto;
+      }
+    }
+  }
+}
+
+// CSS-only filter: the radio buttons come before .works__head and .works__grid,
+// so `:checked ~` can reach both. Attribute selectors keep the specificity low (no ids).
+@each $category in $filter-categories {
+  .works__radio[data-filter='#{$category}']:checked
+    ~ .works__head
+    .chip[for='filter-#{$category}'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .works__radio[data-filter='#{$category}']:focus-visible
+    ~ .works__head
+    .chip[for='filter-#{$category}'] {
+    @include focus-ring(var(--color-text-dark));
+  }
+
+  @if $category != 'all' {
+    .works__radio[data-filter='#{$category}']:checked
+      ~ .works__grid
+      .card:not([data-category~='#{$category}']) {
+      display: none;
+    }
+  }
+}
