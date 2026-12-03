@@ -9,4 +9,15 @@ mixin picture(image)
   picture
     each format in ['avif', 'webp']
       source(type=`image/${format}`, srcset=srcset(format), sizes=image.sizes)
-    img(class=image.className, src=fallback, srcset=srcset('jpg'), sizes=image.sizes, alt=image.alt, width=image.width, height=image.height, loading=image.lazy ? 'lazy' : undefined, fetchpriority=image.priority ? 'high' : undefined, decoding='async')&attributes(attributes)
+    img(
+      class=image.className,
+      src=fallback,
+      srcset=srcset('jpg'),
+      sizes=image.sizes,
+      alt=image.alt,
+      width=image.width,
+      height=image.height,
+      loading=image.lazy ? 'lazy' : undefined,
+      fetchpriority=image.priority ? 'high' : undefined,
+      decoding='async'
+    )&attributes(attributes)

@@ -9,11 +9,11 @@ section#journal.section.journal(aria-labelledby='journal-title')
           +picture(Object.assign({}, thumb, { name: post.image, alt: '' }))
           .post__body
             p.post__meta
-              time(datetime=post.date) #{formatDate(post.date)}
+              time(datetime=post.date) #{ formatDate(post.date) }
               span(aria-hidden='true') /
-              | #{post.category}
-            h3.post__title #{post.title}
-            p.post__text #{post.text}
+              | #{ post.category }
+            h3.post__title #{ post.title }
+            p.post__text #{ post.text }
             a.read-more(href='#journal')
               | Read more
               +icon('chevron', 5, 9)

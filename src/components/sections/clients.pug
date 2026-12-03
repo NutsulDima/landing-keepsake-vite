@@ -5,18 +5,18 @@ section.section.clients(aria-labelledby='clients-title')
     p.lead Some of the teams that trusted us with their brands.
     ul.clients__logos
       each client in clients
-        li.client(class=`client--${client.slug}`) #{client.name}
+        li.client(class=`client--${client.slug}`) #{ client.name }
 
     figure.testimonial
       span.testimonial__mark(aria-hidden='true') &ldquo;
       blockquote.testimonial__text
-        p #{testimonial.quote}
+        p #{ testimonial.quote }
       figcaption.testimonial__author
         span.testimonial__person
-          span.avatar(aria-hidden='true') #{testimonial.initials}
+          span.avatar(aria-hidden='true') #{ testimonial.initials }
           span.testimonial__name
-            span.testimonial__fullname #{testimonial.name}
-            span.testimonial__role #{testimonial.role}
+            span.testimonial__fullname #{ testimonial.name }
+            span.testimonial__role #{ testimonial.role }
         span.dots(aria-hidden='true')
           each _, i in new Array(testimonial.total).fill(null)
             span.dot(class={ 'dot--active': i === 0 })

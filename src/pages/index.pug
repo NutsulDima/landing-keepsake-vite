@@ -1,17 +1,17 @@
 extends ../layouts/main
 
 block title
-  | #{site.title}
+  | #{ site.title }
 
 //- append: keeps the default description and adds Open Graph tags after it
-append meta
+block append meta
   meta(property='og:type', content='website')
   meta(property='og:site_name', content=site.name)
   meta(property='og:title', content=site.title)
   meta(property='og:description', content=site.description)
 
 //- prepend: starts loading the fonts stylesheet before the default styles block
-prepend styles
+block prepend styles
   link(rel='preload', as='style', href=site.fontsUrl)
 
 block content

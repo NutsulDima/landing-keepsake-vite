@@ -13,9 +13,9 @@ mixin btn(label, href, variants)
     a.btn(href=href, class=classes)&attributes(attributes)
       if block
         block
-      | #{label}
+      | #{ label }
   else
     button.btn(type='button', class=classes)&attributes(attributes)
       if block
         block
-      | #{label}
+      | #{ label }

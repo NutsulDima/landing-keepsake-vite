@@ -4,18 +4,24 @@ header#top.site-header
       span.logo__mark(aria-hidden='true') K
       span.logo__text(aria-hidden='true') eepsake
 
-    input#nav-toggle.nav-toggle.visually-hidden(type='checkbox', role='button', aria-label='Menu', aria-controls='site-menu', aria-expanded='false')
+    input#nav-toggle.nav-toggle.visually-hidden(
+      type='checkbox',
+      role='button',
+      aria-label='Menu',
+      aria-controls='site-menu',
+      aria-expanded='false'
+    )
     label.burger(for='nav-toggle')
-      +icon('burger-open')(class='burger__open')
-      +icon('burger-close')(class='burger__close')
+      +icon('burger-open').burger__open
+      +icon('burger-close').burger__close
 
     nav#site-menu.nav(aria-label='Main')
       ul.nav__list
         each item in navItems
           li
             a.nav__link(href=item.href, aria-current=item.active ? 'page' : false)
-              span #{item.label}
-              +icon('chevron')(class='nav__chev')
+              span #{ item.label }
+              +icon('chevron').nav__chev
 
       a.fav(href='#top', aria-label='Favourites')
         +icon('heart')
@@ -24,10 +30,10 @@ header#top.site-header
         +btn('Contact us', '#contact', ['primary', 'lg'])
           +icon('mail')
         +btn('Favourites', '#top', ['secondary', 'lg'])
-          +icon('heart', 13, 12)(class='btn__heart')
+          +icon('heart', 13, 12).btn__heart
 
       .nav__contacts
         p.nav__contacts-label Say hello
-        a(href=`mailto:${site.email}`) #{site.email}
-        a(href=`tel:${site.phoneHref}`) #{site.phone}
+        a(href=`mailto:${site.email}`) #{ site.email }
+        a(href=`tel:${site.phoneHref}`) #{ site.phone }
         +social-list(socials)

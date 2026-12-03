@@ -2,14 +2,20 @@ section#works.section.works(aria-labelledby='works-title')
   .container
     //- Radio buttons come first: the CSS filter uses :checked ~ (no JavaScript)
     each category, i in categories
-      input.works__radio.visually-hidden(type='radio', name='filter', id=`filter-${category.slug}`, data-filter=category.slug, checked=i === 0)
+      input.works__radio.visually-hidden(
+        type='radio',
+        name='filter',
+        id=`filter-${category.slug}`,
+        data-filter=category.slug,
+        checked=i === 0
+      )
 
     .works__head
       +section-title('works-title')
         | Our awesome works
       .chips(role='group', aria-label='Filter works by category')
         each category in categories
-          label.chip(for=`filter-${category.slug}`) #{category.label}
+          label.chip(for=`filter-${category.slug}`) #{ category.label }
 
     ul.works__grid
       each work, i in works

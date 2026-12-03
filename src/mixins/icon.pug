@@ -1,31 +1,36 @@
 //- SVG icon from the sprite (includes/sprite.svg).
 //- The default size depends on the icon, width/height can be overridden.
 mixin icon(name, width, height)
-  - let size = [24, 24]
+  - let size = [24, 24];
   case name
     when 'burger-open'
-      - size = [20, 14]
+      - size = [20, 14];
     when 'burger-close'
-      - size = [16, 16]
+      - size = [16, 16];
     when 'chevron'
-      - size = [6, 11]
+      - size = [6, 11];
     when 'heart'
-      - size = [16, 14]
+      - size = [16, 14];
     when 'mail'
-      - size = [14, 10]
+      - size = [14, 10];
     when 'card-plus'
-      - size = [44, 44]
+      - size = [44, 44];
     when 'arrow-up'
-      - size = [14, 14]
+      - size = [14, 14];
     when 'service-web'
-      - size = [50, 38]
+      - size = [50, 38];
     when 'service-motion'
-      - size = [40, 32]
+      - size = [40, 32];
     when 'service-print'
-      - size = [42, 34]
+      - size = [42, 34];
     when 'service-illustration'
-      - size = [16, 14]
+      - size = [16, 14];
     default
-      - size = [24, 24]
-  svg(width=width || size[0], height=height || size[1], viewBox=`0 0 ${size[0]} ${size[1]}`, aria-hidden='true')&attributes(attributes)
+      - size = [24, 24];
+  svg(
+    width=width || size[0],
+    height=height || size[1],
+    viewBox=`0 0 ${size[0]} ${size[1]}`,
+    aria-hidden='true'
+  )&attributes(attributes)
     use(href=`#icon-${name}`)
